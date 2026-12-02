@@ -4,16 +4,31 @@ matrix = [
     [7, 8, 9]
 ]
 
-n = len(matrix)
+try:
+    n = len(matrix)
 
-found = False
+    if n == 0:
+        raise ValueError("Матрица пустая")
 
-for i in range(n):
-    for j in range(n):
-        if matrix[i][j] == min(matrix[i]) and matrix[i][j] == max(matrix[k][j] for k in range(n)):
-            print("Седловая точка:", matrix[i][j])
-            print("Координаты: строка", i + 1, "столбец", j + 1)
-            found = True
+    for row in matrix:
+        if len(row) != n:
+            raise ValueError("Матрица должна быть квадратной")
 
-if not found:
-    print("Седловых точек нет")
+        for element in row:
+            if not isinstance(element, (int, float)):
+                raise TypeError("В матрице должны быть только числа")
+
+    found = False
+
+    for i in range(n):
+        for j in range(n):
+            if matrix[i][j] == min(matrix[i]) and matrix[i][j] == max(matrix[k][j] for k in range(n)):
+                print("Седловая точка:", matrix[i][j])
+                print("Координаты: строка", i + 1, "столбец", j + 1)
+                found = True
+
+    if not found:
+        print("Седловых точек нет")
+
+except (ValueError, TypeError) as error:
+    print("Ошибка:", error)
